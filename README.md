@@ -70,7 +70,7 @@ Depois de validado o registo, o proprietário pode avançar com a inserção do 
 
 **Figura 1 – Processo Proprietário**
 
-![Processo 1 - Proprietário](bpmn-imgs/proprietario.png)
+![Processo 1 - Proprietário](bpmn_imgs/proprietario.png)
 
 #### Subprocesso – Registar Proprietário
 
@@ -88,7 +88,7 @@ O sistema verifica se o email já se encontra registado. Caso exista, o processo
 
 **Figura 2 – Registar Proprietário**
 
-![Registar Proprietário](bpmn-imgs/registar-proprietario.png)
+![Registar Proprietário](bpmn_imgs/registar-proprietario.png)
 
 #### Subprocesso – Inserir Alojamento
 
@@ -107,7 +107,7 @@ Depois de preenchidos todos os campos, o alojamento é registado no sistema.
 
 **Figura 3 – Inserir Alojamento**
 
-![Inserir Alojamento](bpmn-imgs/inserir-alojamento.png)
+![Inserir Alojamento](bpmn_imgs/inserir-alojamento.png)
 
 ### Processo 2 – Pesquisar um Alojamento
 
@@ -121,7 +121,7 @@ Caso existam resultados, estes são apresentados ao cliente. Caso contrário, o 
 
 **Figura 4 – Pesquisar Alojamento**
 
-![Pesquisar Alojamento](bpmn-imgs/pesquisar-alojamento.png)
+![Pesquisar Alojamento](bpmn_imgs/pesquisar-alojamento.png)
 
 #### Subprocesso – Dados da Pesquisa
 
@@ -137,7 +137,7 @@ Após a introdução destes dados, o subprocesso termina e a pesquisa pode pross
 
 **Figura 5 – Dados da Pesquisa**
 
-![Dados da Pesquisa](bpmn-imgs/dados-pesquisa.png)
+![Dados da Pesquisa](bpmn_imgs/dados-pesquisa.png)
 
 ### Processo 3 – Reservar um Alojamento
 
@@ -153,7 +153,7 @@ Caso exista disponibilidade, são solicitados os dados necessários para efetuar
 
 **Figura 6 – Reservar Alojamento**
 
-![Reservar Alojamento](bpmn-imgs/reservar-alojamento.png)
+![Reservar Alojamento](bpmn_imgs/reservar-alojamento.png)
 
 #### Subprocesso – Registo do Cliente
 
@@ -173,7 +173,7 @@ Posteriormente, os dados são validados e o contacto é confirmado. Se todas as 
 
 **Figura 7 – Registo do Cliente**
 
-![Registo do Cliente](bpmn-imgs/registo-cliente.png)
+![Registo do Cliente](bpmn_imgs/registo-cliente.png)
 
 ## Identificação e Modelação dos Processos de Negócio.
 
