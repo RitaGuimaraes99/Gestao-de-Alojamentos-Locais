@@ -52,6 +52,129 @@ pretendem reservar um alojamento local.
  
  Nesta aplicação serão armazenados os dados dos clientes e dos proprietários (nome, data de nascimento, contactos e dados bancários), a informação de cada alojamento (localização, tipologia, comodidades e descrição do espaço) e de cada pagamento.
 
+## Identificação e Modelação dos Processos de Negócio (BPMN)
+
+Nesta fase do projeto foram identificados e modelados os principais processos de negócio da aplicação Gestão de Alojamentos Locais, recorrendo à notação BPMN (*Business Process Model and Notation*).
+
+Foram definidos três processos principais, que representam as diferentes operações realizadas pelos utilizadores e pelos departamentos responsáveis pela gestão da aplicação.
+
+### Processo 1 – Proprietário
+
+Este processo representa as operações realizadas por um proprietário que pretende disponibilizar um alojamento na plataforma.
+
+Inicialmente, o proprietário envia um pedido para inserir um alojamento. O sistema verifica se este já se encontra registado na aplicação.
+
+Caso não esteja registado, deverá efetuar o registo, fornecendo os seus dados pessoais e bancários. Os dados são posteriormente validados pelo sistema. Se existir algum erro, o proprietário recebe uma notificação para proceder à sua correção.
+
+Depois de validado o registo, o proprietário pode avançar com a inserção do alojamento, indicando as respetivas características. O sistema procede à validação das informações e, caso estejam corretas, os dados são guardados na base de dados. Caso contrário, é enviado um aviso ao proprietário.
+
+**Figura 1 – Processo Proprietário**
+
+![Processo 1 - Proprietário](bpmn-imgs/proprietario.png)
+
+#### Subprocesso – Registar Proprietário
+
+Este subprocesso representa as etapas necessárias para efetuar o registo de um proprietário na plataforma.
+
+São solicitados os seguintes dados:
+- Nome;
+- Email;
+- Palavra-passe;
+- Data de nascimento;
+- Contacto;
+- Dados bancários.
+
+O sistema verifica se o email já se encontra registado. Caso exista, o processo de registo termina. Caso contrário, são solicitados os restantes dados e é efetuada a sua validação. Se os dados estiverem corretos, o registo é concluído com sucesso.
+
+**Figura 2 – Registar Proprietário**
+
+![Registar Proprietário](bpmn-imgs/registar-proprietario.png)
+
+#### Subprocesso – Inserir Alojamento
+
+Após o registo e validação do proprietário, este pode proceder à inserção de um novo alojamento.
+
+Para isso, deverá fornecer as seguintes informações:
+- Tipo de alojamento;
+- Capacidade;
+- Localidade;
+- Comodidades;
+- Imagens do espaço;
+- Descrição do alojamento;
+- Disponibilidade.
+
+Depois de preenchidos todos os campos, o alojamento é registado no sistema.
+
+**Figura 3 – Inserir Alojamento**
+
+![Inserir Alojamento](bpmn-imgs/inserir-alojamento.png)
+
+### Processo 2 – Pesquisar um Alojamento
+
+Este processo descreve as etapas necessárias para que um potencial cliente possa pesquisar alojamentos disponíveis na plataforma.
+
+O cliente inicia a pesquisa, indicando a localidade pretendida, as datas de check-in e check-out e o número de pessoas que irão ocupar o alojamento.
+
+Após receber os dados, o sistema valida a pesquisa e consulta a base de dados para procurar alojamentos que correspondam aos critérios introduzidos.
+
+Caso existam resultados, estes são apresentados ao cliente. Caso contrário, o sistema envia uma mensagem a informar que não foram encontrados alojamentos correspondentes à pesquisa.
+
+**Figura 4 – Pesquisar Alojamento**
+
+![Pesquisar Alojamento](bpmn-imgs/pesquisar-alojamento.png)
+
+#### Subprocesso – Dados da Pesquisa
+
+Este subprocesso representa a recolha dos dados necessários para realizar uma pesquisa de alojamento.
+
+O cliente deverá introduzir:
+- Localidade pretendida;
+- Data de check-in;
+- Data de check-out;
+- Número de pessoas.
+
+Após a introdução destes dados, o subprocesso termina e a pesquisa pode prosseguir para validação e consulta dos resultados.
+
+**Figura 5 – Dados da Pesquisa**
+
+![Dados da Pesquisa](bpmn-imgs/dados-pesquisa.png)
+
+### Processo 3 – Reservar um Alojamento
+
+Este processo representa as etapas necessárias para efetuar uma reserva de um alojamento previamente pesquisado pelo cliente.
+
+Inicialmente, o cliente envia um pedido de reserva. O sistema verifica se este possui um registo na plataforma.
+
+Caso o cliente ainda não esteja registado, será encaminhado para o processo de registo de cliente. Depois de concluído e validado o registo, poderá continuar com a reserva.
+
+Se o cliente já estiver registado, o sistema verifica a disponibilidade do alojamento para as datas pretendidas. Caso não exista disponibilidade, é enviada uma mensagem ao cliente a informar a situação.
+
+Caso exista disponibilidade, são solicitados os dados necessários para efetuar o pagamento. Após a receção e validação do pagamento, é emitido um recibo, que será enviado ao cliente. Por fim, a disponibilidade do alojamento é atualizada na base de dados.
+
+**Figura 6 – Reservar Alojamento**
+
+![Reservar Alojamento](bpmn-imgs/reservar-alojamento.png)
+
+#### Subprocesso – Registo do Cliente
+
+Este subprocesso descreve as etapas necessárias para o registo de um novo cliente na aplicação.
+
+Durante o processo são solicitados os seguintes dados:
+- Nome;
+- Email;
+- Palavra-passe;
+- Data de nascimento;
+- Contacto;
+- Dados de pagamento.
+
+O sistema verifica se o email já existe na base de dados. Caso já esteja registado, o processo termina. Caso contrário, são solicitados os restantes dados.
+
+Posteriormente, os dados são validados e o contacto é confirmado. Se todas as informações estiverem corretas, o registo é concluído e os dados são guardados na base de dados. Caso contrário, o processo termina sem a conclusão do registo.
+
+**Figura 7 – Registo do Cliente**
+
+![Registo do Cliente](bpmn-imgs/registo-cliente.png)
+
 ## Identificação e Modelação dos Processos de Negócio.
 
 ### Lista de Requisitos
